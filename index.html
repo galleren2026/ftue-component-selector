@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audible FTUE Component Selection Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <img src="Audible_Logos/8_Chevron/CMYK/Audible_Chevron_Solar_CMYK.png" alt="Audible">
+                <span class="logo-text">Promotional Components: Selection Tool</span>
+            </div>
+            <div class="header-right">
+                <nav class="breadcrumb">
+                    <span>Mosaic</span> › <span>Tools</span> › <span class="active">Component Selector</span>
+                </nav>
+                <button type="button" class="btn btn-secondary btn-header" onclick="showInfoDialog()">
+                    ℹ️ How It Works
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="app">
+            <!-- Feature Information -->
+            <section id="feature-info" class="page active">
+                <div class="progress-bar">
+                    <div class="progress-step active">1. Feature Info</div>
+                    <div class="progress-step">2. Evaluation</div>
+                    <div class="progress-step">3. Results</div>
+                </div>
+
+                <h2>Feature Information</h2>
+                <p class="section-desc">Tell us about your feature to get started</p>
+
+                <form id="featureForm" class="form">
+                    <div class="form-group">
+                        <label for="featureName">Feature Name *</label>
+                        <input type="text" id="featureName" required placeholder="e.g., Immersion Reading">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jiraEpic">JIRA Epic ID (Optional)</label>
+                        <input type="text" id="jiraEpic" placeholder="e.g., FEAT-9772" pattern="FEAT-\d+">
+                        <small>Format: FEAT-XXXX</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marketplaces">Target Marketplace(s) *</label>
+                        <select id="marketplaces" multiple required>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="AU">Australia</option>
+                            <option value="DE">Germany</option>
+                            <option value="CA">Canada</option>
+                            <option value="FR">France</option>
+                            <option value="IT">Italy</option>
+                            <option value="ES">Spain</option>
+                            <option value="IN">India</option>
+                            <option value="JP">Japan</option>
+                            <option value="BR">Brazil</option>
+                            <option value="MX">Mexico</option>
+                        </select>
+                        <small>Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Target Platform(s) *</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="platform" value="iOS"> iOS</label>
+                            <label><input type="checkbox" name="platform" value="Android"> Android</label>
+                            <label><input type="checkbox" name="platform" value="Web"> Web</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="launchQuarter">Launch Quarter *</label>
+                        <input type="text" id="launchQuarter" required placeholder="e.g., Q2 2026">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="margin-left: auto;">Next: Evaluation</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Criteria Evaluation -->
+            <section id="criteria" class="page">
+                <div class="progress-bar">
+                    <div class="progress-step completed">1. Feature Info</div>
+                    <div class="progress-step active">2. Evaluation</div>
+                    <div class="progress-step">3. Results</div>
+                </div>
+
+                <div class="criteria-progress">
+                    <span id="criteriaCounter">Question 1 of 5</span>
+                </div>
+
+                <div id="criteriaContainer"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="previousCriteria()">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextCriteria()">Next</button>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section id="results" class="page">
+                <div class="progress-bar">
+                    <div class="progress-step completed">1. Feature Info</div>
+                    <div class="progress-step completed">2. Evaluation</div>
+                    <div class="progress-step active">3. Results</div>
+                </div>
+
+                <h2>Your Recommendation</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg width="200" height="200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#D1D5DB" stroke-width="10"/>
+                            <circle id="scoreCircle" cx="100" cy="100" r="90" fill="none" stroke="#F68B1F" stroke-width="10" 
+                                    stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 100 100)"/>
+                        </svg>
+                        <div class="score-value">
+                            <span id="finalScore">0</span>
+                            <span class="score-label">/ 100</span>
+                        </div>
+                    </div>
+                    <div class="score-breakdown">
+                        <h3>Score Breakdown</h3>
+                        <div id="scoreBreakdown"></div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Recommended Components</h3>
+                    <div id="recommendedComponents"></div>
+                </div>
+
+                <div class="component-details">
+                    <h3>Component Preview & Guidelines</h3>
+                    <div id="componentCards"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="refineScores()">Refine Scores</button>
+                    <button type="button" class="btn btn-secondary" onclick="exportPDF()">Export to PDF</button>
+                    <button type="button" class="btn btn-primary" onclick="startEvaluation()">Start New Evaluation</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- How It Works Modal -->
+        <div id="infoModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>How It Works</h2>
+                    <button class="modal-close" onclick="closeInfoDialog()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h3>Weighted Decision Matrix</h3>
+                    <p>This tool uses a weighted decision matrix with 5 criteria to recommend the best FTUE component for your feature:</p>
+                    
+                    <div class="info-item">
+                        <strong>1. Impact on User Retention (30%)</strong>
+                        <p>How much does this feature increase the likelihood of users returning?</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <strong>2. Time-to-Value Acceleration (30%)</strong>
+                        <p>Does this component help users experience core value faster?</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <strong>3. Development Effort/Complexity (15%)</strong>
+                        <p>How much marketing and technical time is needed to build this?</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <strong>4. Cognitive Load/Friction (-10% negative)</strong>
+                        <p>Does this component overload users with information or cause frustration?</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <strong>5. Rock/Pebble/Sand Priority (20%)</strong>
+                        <p>Strategic priority level per Audible's 2026 planning framework.</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem;">Component Recommendations</h3>
+                    <p>Based on your scores, the tool recommends appropriate FTUE components:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li><strong>80-100 points:</strong> Bottom Sheet, Coachmark</li>
+                        <li><strong>60-79 points:</strong> Feature Education Tile, Bottom Sheet</li>
+                        <li><strong>40-59 points:</strong> Promotional Tile, Toast</li>
+                        <li><strong>20-39 points:</strong> Toast, Tooltip</li>
+                        <li><strong>0-19 points:</strong> Tooltip, Passive UI</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="closeInfoDialog()">Got It</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Audible FTUE Component Selection Tool v1.0 | <a href="https://mosaic.audible.amazon.dev">Mosaic Design System</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
